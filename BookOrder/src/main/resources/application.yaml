@@ -1,0 +1,34 @@
+spring:
+  liquibase:
+    change-log: classpath:db/changelog/master.xml
+  datasource:
+    url: jdbc:h2:mem:bookstoredb
+    username: sa
+    password: password
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # Options: none | validate | update | create | create-drop
+    show-sql: true       # Prints SQL queries in the console
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  sql:
+    init:
+      mode: always       # Loads schema/data.sql automatically (optional)
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE

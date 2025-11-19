@@ -1,0 +1,22 @@
+version: "3.7"
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=a
+      - POSTGRES_PASSWORD=a
+      - POSTGRES_DB=a #optional (specify default database instead of $POSTGRES_DB)
+    ports:
+      - "5433:5432"
+    restart: always
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@test.com
+      - PGADMIN_DEFAULT_PASSWORD=a
+    ports:
+      - "5051:80"
+    restart: always
